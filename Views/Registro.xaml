@@ -184,9 +184,7 @@
                 Clicked="OnVerResumenClicked" />
 
             
-            <Button
-                Text="Acerca de"
-                Clicked="OnAcercaDeClicked" />
+            
 
         </VerticalStackLayout>
     </ScrollView>

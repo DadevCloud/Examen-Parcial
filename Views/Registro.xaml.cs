@@ -6,7 +6,7 @@ namespace DMera_Examen.Views;
 public partial class Registro : ContentPage
 {
     private string usuario;
-
+    private string usuarioConectado;
     private const double CostoUps = 300;
     private const double PorcentajeInicial = 0.15;
     private const double PorcentajeRecargoCuota = 0.05;
@@ -25,9 +25,12 @@ public partial class Registro : ContentPage
         }
     }
 
-    public Registro()
+    public Registro(string usuario)
     {
         InitializeComponent();
+
+        usuarioConectado = usuario;
+        UsuarioConectadoLabel.Text = $"Usuario conectado: {usuarioConectado}";
 
         double montoInicial = CostoUps * PorcentajeInicial;
         MontoInicialEntry.Text = montoInicial.ToString("0.00");
@@ -111,10 +114,5 @@ public partial class Registro : ContentPage
         await DisplayAlert("Resumen", resumen, "Aceptar");
     }
 
-    private async void OnAcercaDeClicked(object sender, EventArgs e)
-    {
-        string usuarioEnviar = Uri.EscapeDataString(usuario);
-
-        await Shell.Current.GoToAsync($"{nameof(AcercaDe)}?usuario={usuarioEnviar}");
-    }
+    
 }

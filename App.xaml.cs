@@ -1,17 +1,13 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using DMera_Examen.Views;
 
-namespace DMera_Examen
+namespace DMera_Examen;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    public App()
     {
-        public App()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new Views.Login());
-        }
+        MainPage = new NavigationPage(new Login());
     }
 }

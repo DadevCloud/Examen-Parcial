@@ -2,7 +2,6 @@ namespace DMera_Examen.Views;
 
 public partial class Login : ContentPage
 {
-    
     string[,] usuarios = new string[3, 2]
     {
         { "estudiante2025", "moviles" },
@@ -17,18 +16,18 @@ public partial class Login : ContentPage
 
     private async void OnIniciarSesionClicked(object sender, EventArgs e)
     {
-        string usuarioIngresado = UsuarioEntry.Text;
-        string passwordIngresado = PasswordEntry.Text;
+        string usuarioIngresado = UsuarioEntry.Text?.Trim() ?? "";
+        string passwordIngresado = PasswordEntry.Text?.Trim() ?? "";
 
         if (string.IsNullOrWhiteSpace(usuarioIngresado))
         {
-            await DisplayAlertAsync("Error", "Debe ingresar el usuario.", "Aceptar");
+            await DisplayAlert("Error", "Debe ingresar el usuario.", "Aceptar");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(passwordIngresado))
         {
-            await DisplayAlertAsync("Error", "Debe ingresar la contraseña.", "Aceptar");
+            await DisplayAlert("Error", "Debe ingresar la contraseña.", "Aceptar");
             return;
         }
 
@@ -48,15 +47,18 @@ public partial class Login : ContentPage
 
         if (datosCorrectos)
         {
-            await DisplayAlertAsync("Bienvenido", "Inicio de sesión correcto.", "Aceptar");
-            
-            string usuarioEnviar = Uri.EscapeDataString(usuarioIngresado);
+            await DisplayAlert($"Bienvenido {usuarioIngresado}", "Inicio de sesión correcto.", "Aceptar");
 
-            await Shell.Current.GoToAsync($"{nameof(Registro)}?usuario={usuarioEnviar}");
+            await Navigation.PushAsync(new Registro(usuarioIngresado));
         }
         else
         {
-            await DisplayAlertAsync("Dato incorrecto", "Usuario o contraseña incorrectos.", "Aceptar");
+            await DisplayAlert("Dato incorrecto", "Usuario o contraseña incorrectos.", "Aceptar");
         }
+    }
+
+    private async void OnAcercaDeClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new AcercaDe());
     }
 }
