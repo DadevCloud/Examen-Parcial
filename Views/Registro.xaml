@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DMera_Examen.Views.Registro"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Registro"
+    Padding="25">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20">
+
+            
+            <Label
+                x:Name="UsuarioConectadoLabel"
+                Text="Usuario conectado:"
+                FontSize="18"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="REGISTRO"
+                TextColor="Blue"
+                FontSize="22"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center" />
+
+           
+            <Grid
+                RowSpacing="10"
+                ColumnSpacing="10">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+               
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Text="Nombre"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Text="Apellido"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Text="Voltiamperio VA"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
+
+              
+                <Entry
+                    x:Name="NombreEntry"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Placeholder="Ingresar Nombre" />
+
+                <Entry
+                    x:Name="ApellidoEntry"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Placeholder="Ingresar Apellido" />
+
+                <Picker
+                    x:Name="VaPicker"
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Title="Seleccionar VA">
+
+                    <Picker.Items>
+                        <x:String>500 VA</x:String>
+                        <x:String>1000 VA</x:String>
+                        <x:String>1500 VA</x:String>
+                    </Picker.Items>
+
+                </Picker>
+
+            </Grid>
+
+            
+            <Grid
+                RowSpacing="15"
+                ColumnSpacing="10">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Text="Fecha:"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center" />
+
+                <DatePicker
+                    x:Name="FechaDatePicker"
+                    Grid.Row="0"
+                    Grid.Column="1" />
+
+                
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="Ciudad:"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center" />
+
+                <Picker
+                    x:Name="CiudadPicker"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Title="Seleccionar Ciudad">
+
+                    <Picker.Items>
+                        <x:String>Quito</x:String>
+                        <x:String>Guayaquil</x:String>
+                        <x:String>Cuenca</x:String>
+                        <x:String>Ambato</x:String>
+                        <x:String>Loja</x:String>
+                    </Picker.Items>
+
+                </Picker>
+
+               
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Text="Monto Inicial:"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="MontoInicialEntry"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Placeholder="Monto inicial"
+                    Keyboard="Numeric" />
+
+            
+                <Button
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Text="Calcular Pago mensual"
+                    Clicked="OnCalcularPagoMensualClicked" />
+
+                <Entry
+                    x:Name="CuotaMensualEntry"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Placeholder="Cuota mensual"
+                    IsReadOnly="True"
+                    Keyboard="Numeric" />
+
+            </Grid>
+
+          
+            <Button
+                Text="Ver Resumen"
+                Clicked="OnVerResumenClicked" />
+
+            
+            <Button
+                Text="Acerca de"
+                Clicked="OnAcercaDeClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

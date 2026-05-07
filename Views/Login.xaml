@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DMera_Examen.Views.Login"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Login"
+    Shell.NavBarIsVisible="False"
+    Padding="25">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20">
+
+
+            <Image
+                Source="https://pbs.twimg.com/profile_images/1610329408706908169/wkWxkbvt_400x400.jpg"
+                HeightRequest="130"
+                WidthRequest="130"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+            <Label
+                Text="Login"
+                TextColor="Red"
+                FontSize="20"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center" />
+            <Grid
+                RowSpacing="20"
+                ColumnSpacing="20">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Text="Usuario:"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="UsuarioEntry"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Placeholder="Ingrese su usuario" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="Contraseña:"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="PasswordEntry"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Placeholder="Ingrese su contraseña"
+                    IsPassword="True" />
+                <Button
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="Iniciar sesión"
+                    Clicked="OnIniciarSesionClicked" />
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
